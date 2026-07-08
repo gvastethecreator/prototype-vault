@@ -5,7 +5,7 @@ export type PrototypeStatus =
   | 'stale'
   | 'unknown'
 
-export type PrototypeView = 'notes' | 'calendar' | 'review' | 'graph'
+export type PrototypeView = 'preview' | 'notes' | 'calendar' | 'review' | 'graph'
 
 export interface PrototypeLocalState {
   favorite?: boolean

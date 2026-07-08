@@ -7,8 +7,8 @@ export interface PrototypeVaultConfig {
 }
 
 const defaultConfig: PrototypeVaultConfig = {
-  roots: ['D:/DEV/agents-matrix/prototypes/categories'],
-  prototypeServerBaseUrl: 'http://127.0.0.1:51237/p',
+  roots: ['D:/DEV/agents-matrix/prototypes'],
+  prototypeServerBaseUrl: 'http://127.0.0.1:4137/prototype',
 }
 
 export async function loadConfig(cwd = process.cwd()): Promise<PrototypeVaultConfig> {

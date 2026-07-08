@@ -165,6 +165,7 @@ async function walk(
 
 function isPrototypeFolder(files: Set<string>): boolean {
   if (files.has('prototype.json')) return true
+  if (files.has('metadata.json') && files.has('index.html')) return true
   if (files.has('index.html') && files.has('README.md')) return true
   if (files.has('package.json') && files.has('README.md')) return true
   return false
@@ -177,9 +178,8 @@ async function toPrototypeEntry(
 ): Promise<PrototypeEntry> {
   const relativePath = normalizePath(path.relative(candidate.root, candidate.dir))
   const parts = relativePath.split('/').filter(Boolean)
-  const category = parts.length > 1 ? parts[0] : 'uncategorized'
-  const slug = parts.at(-1) ?? path.basename(candidate.dir)
-  const id = relativePath || slug
+  const folderSlug = parts.at(-1) ?? path.basename(candidate.dir)
+  const derivedCategory = parts.length > 1 ? parts[0] : 'uncategorized'
   const readmePath = candidate.files.has('README.md')
     ? path.join(candidate.dir, 'README.md')
     : undefined
@@ -187,7 +187,13 @@ async function toPrototypeEntry(
   const prototypeJson = candidate.files.has('prototype.json')
     ? await readPrototypeJson(path.join(candidate.dir, 'prototype.json'))
     : {}
-  const fields = { ...meta.fields, ...prototypeJson }
+  const metadataJson = candidate.files.has('metadata.json')
+    ? await readPrototypeJson(path.join(candidate.dir, 'metadata.json'))
+    : {}
+  const fields = { ...meta.fields, ...prototypeJson, ...metadataJson }
+  const slug = clean(fields.slug) ?? stripNumberPrefix(folderSlug)
+  const id = clean(fields.id) ?? (relativePath || slug)
+  const category = clean(fields.category) ?? derivedCategory
   const date = clean(fields.date) ?? dateFromMtime(candidate.mtimeMs)
   const url =
     clean(fields.url) ??
@@ -291,6 +297,10 @@ function titleFromSlug(slug: string): string {
     .filter(Boolean)
     .map((part) => part[0]?.toUpperCase() + part.slice(1))
     .join(' ')
+}
+
+function stripNumberPrefix(slug: string): string {
+  return slug.replace(/^\d{3,4}-/, '')
 }
 
 function dateFromMtime(mtimeMs: number): string {

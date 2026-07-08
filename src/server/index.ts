@@ -15,6 +15,10 @@ const server = Bun.serve({
       return new Response(null, { status: 204, headers: corsHeaders })
     }
 
+    if (url.pathname.startsWith('/prototype/')) {
+      return servePrototypeAsset(url.pathname)
+    }
+
     if (!url.pathname.startsWith('/api')) {
       return serveStatic(url.pathname)
     }
@@ -103,4 +107,50 @@ async function serveStatic(pathname: string): Promise<Response> {
   }
 
   return json({ error: 'dist_not_found', hint: 'Run bun run build first.' }, 404)
+}
+
+async function servePrototypeAsset(pathname: string): Promise<Response> {
+  const config = await loadConfig()
+  const requestedPath = decodeURIComponent(pathname.slice('/prototype/'.length))
+    .replace(/^\/+/, '')
+    .replace(/\\/g, '/')
+  const segments = requestedPath.split('/').filter(Boolean)
+
+  for (const root of config.roots) {
+    const rootDir = path.resolve(root)
+    for (let prefixLength = segments.length; prefixLength >= 1; prefixLength -= 1) {
+      const prototypeDir = path.resolve(
+        rootDir,
+        ...segments.slice(0, prefixLength),
+      )
+      if (!isInside(rootDir, prototypeDir)) continue
+
+      const index = Bun.file(path.join(prototypeDir, 'index.html'))
+      if (!(await index.exists())) continue
+
+      const assetPath = segments.slice(prefixLength).join('/') || 'index.html'
+      const filePath = path.resolve(prototypeDir, assetPath)
+      if (!isInside(prototypeDir, filePath)) {
+        return json({ error: 'forbidden' }, 403)
+      }
+
+      const file = Bun.file(filePath)
+      if (await file.exists()) {
+        return new Response(file)
+      }
+
+      return json({ error: 'asset_not_found' }, 404)
+    }
+  }
+
+  return json({ error: 'prototype_not_found' }, 404)
+}
+
+function isInside(parent: string, child: string): boolean {
+  const normalizedParent = path.normalize(parent)
+  const normalizedChild = path.normalize(child)
+  return (
+    normalizedChild === normalizedParent ||
+    normalizedChild.startsWith(`${normalizedParent}${path.sep}`)
+  )
 }

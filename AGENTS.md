@@ -6,7 +6,7 @@ READ D:\DEV\agents-matrix\AGENTS.md BEFORE ANYTHING (skip if missing).
 - Source of truth is prototype folders on disk. Do not require manual registry files for discovery.
 - Do not mutate prototype folders in v0. Store browser flags under `.prototype-vault/state.json`.
 - Scanner behavior belongs in `src/server/scanner.ts`; UI-only assumptions must not replace scanner tests.
-- Default root: `D:/DEV/agents-matrix/prototypes/categories`.
+- Default root: `D:/DEV/agents-matrix/prototypes`.
 - Prefer shadcn primitives and local composition over custom component systems.
 - Avoid Next.js, Electron, Tauri, database-first storage, auth, or remote sync unless explicitly requested.
 - Verification for meaningful changes: `bun run typecheck`, `bun run lint`, `bun test`, and browser proof when UI changed.

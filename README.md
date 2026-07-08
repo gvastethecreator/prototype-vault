@@ -38,7 +38,7 @@ Minimum detected folder:
 
 ```text
 my-prototype/
-  README.md
+  metadata.json
   index.html
 ```
 
@@ -46,6 +46,7 @@ Optional:
 
 ```text
 my-prototype/
+  README.md
   prototype.json
   package.json
   src/
@@ -59,7 +60,20 @@ status: active
 tags: workflow-tools, browser-ui
 model: GPT-5
 date: 2026-07-07
-proof: output/proof.png
+proof: proof/proof.png
+```
+
+For the agents-matrix archive, the canonical layout is:
+
+```text
+D:/DEV/agents-matrix/prototypes/<YYYY>/<MM>/<NNN>-<prototype-slug>/
+  metadata.json
+  README.md
+  index.html
+  styles.css
+  app.js
+  assets/
+  proof/
 ```
 
 ## Local State
@@ -83,8 +97,8 @@ Edit `prototype-vault.config.json`:
 
 ```json
 {
-  "roots": ["D:/DEV/agents-matrix/prototypes/categories"],
-  "prototypeServerBaseUrl": "http://127.0.0.1:51237/p"
+  "roots": ["D:/DEV/agents-matrix/prototypes"],
+  "prototypeServerBaseUrl": "http://127.0.0.1:4137/prototype"
 }
 ```
 
