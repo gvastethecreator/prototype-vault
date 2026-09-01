@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Prototype Vault auto-discovers local browser prototypes and keeps review state outside their folders." />
+    <title>Prototype Vault · Folders are the registry</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="mark" href="#top" aria-label="Prototype Vault, back to top"><span>PV</span><strong>Prototype Vault</strong></a>
+      <nav aria-label="Primary navigation">
+        <a href="#proof">Proof</a>
+        <a href="#boundary">Boundary</a>
+        <a href="https://github.com/gvastethecreator/prototype-vault">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="accession"><span>ACCESSION</span><strong>LOCAL / 001</strong></div>
+        <div class="hero-copy">
+          <p class="kicker">Auto-discovered prototype archive</p>
+          <h1 id="hero-title">Folders are<br /><em>the registry.</em></h1>
+          <p class="lede">Browse live prototypes, notes, dates, review gates, and relationships without asking agents to maintain a second catalog.</p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/gvastethecreator/prototype-vault#run">Run locally</a>
+            <a class="button" href="https://github.com/gvastethecreator/prototype-vault">Inspect the source</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" id="proof" aria-labelledby="proof-title">
+        <div class="section-intro">
+          <p class="kicker">Four views / one local root</p>
+          <h2 id="proof-title">Find the artifact.<br />Then find its condition.</h2>
+          <p>Every capture below comes from the production build against an isolated English fixture root.</p>
+        </div>
+        <div class="proof-register">
+          <figure>
+            <img src="assets/screenshots/preview.png" alt="Prototype preview with discovered tree and inspector" width="1280" height="800" />
+            <figcaption><span>01 / Preview</span><strong>Run the artifact in place.</strong></figcaption>
+          </figure>
+          <div class="proof-index" aria-label="Additional full-resolution captures">
+            <a href="assets/screenshots/calendar.png"><span>02</span><div><strong>Calendar</strong><p>Read the archive by time.</p></div></a>
+            <a href="assets/screenshots/review.png"><span>03</span><div><strong>Review</strong><p>Separate flags from facts.</p></div></a>
+            <a href="assets/screenshots/graph.png"><span>04</span><div><strong>Graph</strong><p>See why two folders relate.</p></div></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="boundary" id="boundary" aria-labelledby="boundary-title">
+        <div>
+          <p class="kicker">Write boundary</p>
+          <h2 id="boundary-title">The vault reads prototypes.<br />It does not rearrange them.</h2>
+        </div>
+        <p>Favorites, review flags, hiding, and archive candidacy live under <code>.prototype-vault/state.json</code>. Prototype folders stay untouched.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>MIT licensed · Bun + Vite + React · local-first.</p>
+      <p><a href="https://github.com/sponsors/gvastethecreator">GitHub Sponsors</a> · <a href="https://ko-fi.com/gvaste">Ko-fi</a></p>
+    </footer>
+  </body>
+</html>
